@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tendencia Urbana — Ropa, Calzado & Accesorios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --p:    #7B2FBE;
+      --pl:   #9D4EDD;
+      --pd:   #3d1060;
+      --acc:  #C77DFF;
+      --blk:  #0d0d0d;
+      --b1:   #111;
+      --b2:   #181818;
+      --b3:   #222;
+      --wh:   #f2f2f2;
+      --wdim: #888;
+      --bdr:  rgba(123,47,190,.18);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--blk);color:var(--wh);font-family:'Barlow',sans-serif;overflow-x:hidden}
+
+    /* ── NAV ──────────────────────────────────────────── */
+    nav{background:var(--blk);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:150;}
+    .nav-top{display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;gap:1rem;}
+
+    /* Logo con efecto glitch / disruptivo */
+    .logo{
+      font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.08em;
+      color:var(--wh);text-decoration:none;white-space:nowrap;
+      position:relative;display:inline-block;
+    }
+    .logo em{color:var(--acc);font-style:normal;}
+    .logo::before,
+    .logo::after{
+      content:attr(data-text);
+      position:absolute;top:0;left:0;
+      font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.08em;
+      white-space:nowrap;opacity:0;
+    }
+    .logo::before{color:#ff00ff;clip-path:polygon(0 30%,100% 30%,100% 50%,0 50%);}
+    .logo::after{color:#00ffff;clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%);}
+    .logo:hover::before{
+      animation:glitch-top .35s steps(2) forwards;
+      opacity:1;
+    }
+    .logo:hover::after{
+      animation:glitch-bot .35s steps(2) .05s forwards;
+      opacity:1;
+    }
+    @keyframes glitch-top{
+      0%{transform:translate(-3px,0);opacity:1}
+      33%{transform:translate(3px,0);opacity:.8}
+      66%{transform:translate(-2px,0);opacity:.9}
+      100%{transform:translate(0,0);opacity:0}
+    }
+    @keyframes glitch-bot{
+      0%{transform:translate(3px,0);opacity:1}
+      33%{transform:translate(-3px,0);opacity:.8}
+      66%{transform:translate(2px,0);opacity:.9}
+      100%{transform:translate(0,0);opacity:0}
+    }
+
+    .nav-search{
+      flex:1;max-width:420px;display:flex;align-items:center;
+      background:var(--b2);border:1px solid var(--bdr);padding:.5rem 1rem;gap:.6rem;
+    }
+    .nav-search input{background:none;border:none;outline:none;color:var(--wh);font-family:'Barlow',sans-serif;font-size:.9rem;width:100%;}
+    .nav-search input::placeholder{color:var(--wdim);}
+
+    /* CTA nav — disruptivo con shimmer + borde vivo */
+    .nav-cta-btn{
+      position:relative;overflow:hidden;
+      font-family:'Bebas Neue',sans-serif;
+      font-size:1rem;letter-spacing:.22em;text-transform:uppercase;
+      padding:.7rem 1.4rem;text-decoration:none;white-space:nowrap;
+      color:var(--wh);border:none;cursor:pointer;
+      background:linear-gradient(90deg,var(--pd),var(--p),var(--pl),var(--acc),var(--pl),var(--p),var(--pd));
+      background-size:300% 100%;
+      clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+      transition:background-position .5s ease,box-shadow .3s;
+      box-shadow:0 0 18px rgba(123,47,190,.45);
+    }
+    .nav-cta-btn::before{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);
+      transform:translateX(-100%);transition:transform .55s ease;
+    }
+    .nav-cta-btn:hover{
+      background-position:100% 0;
+      box-shadow:0 0 32px rgba(199,125,255,.6),0 0 8px rgba(123,47,190,.8);
+    }
+    .nav-cta-btn:hover::before{transform:translateX(100%);}
+
+    .nav-cats{display:flex;align-items:center;border-top:1px solid var(--bdr);overflow-x:auto;scrollbar-width:none;}
+    .nav-cats::-webkit-scrollbar{display:none;}
+    .nav-cat{
+      font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:.15em;
+      text-transform:uppercase;color:var(--wdim);text-decoration:none;
+      padding:.7rem 1.5rem;white-space:nowrap;border-right:1px solid var(--bdr);
+      transition:color .2s,background .2s;
+    }
+    .nav-cat:hover{color:var(--wh);background:var(--b2);}
+    .nav-cat.active{color:var(--acc);border-bottom:2px solid var(--acc);}
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero{display:grid;grid-template-columns:1fr 340px;min-height:540px;position:relative;overflow:hidden;}
+    .hero-main{
+      background:linear-gradient(135deg,var(--pd) 0%,var(--b1) 60%);
+      display:flex;flex-direction:column;justify-content:flex-end;
+      padding:4rem;position:relative;overflow:hidden;
+    }
+    .hero-main::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse 80% 80% at 80% 20%,rgba(123,47,190,.25),transparent 60%);
+    }
+    .hero-grid{
+      position:absolute;inset:0;
+      background-image:linear-gradient(rgba(123,47,190,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(123,47,190,.05) 1px,transparent 1px);
+      background-size:50px 50px;
+    }
+
+    /* SVG urban background */
+    .hero-urban-bg{
+      position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+    }
+    .hero-urban-bg svg{width:100%;height:100%;opacity:.18;}
+
+    /* Floating sneaker silhouette */
+    @keyframes float-slow{
+      0%,100%{transform:translateY(0) rotate(-8deg);}
+      50%{transform:translateY(-18px) rotate(-5deg);}
+    }
+    @keyframes float-med{
+      0%,100%{transform:translateY(0) rotate(12deg);}
+      50%{transform:translateY(-12px) rotate(15deg);}
+    }
+    @keyframes drift{
+      0%{transform:translateX(0) translateY(0);}
+      33%{transform:translateX(8px) translateY(-6px);}
+      66%{transform:translateX(-5px) translateY(4px);}
+      100%{transform:translateX(0) translateY(0);}
+    }
+    .hero-float-1{position:absolute;right:8%;top:12%;font-size:6rem;opacity:.08;animation:float-slow 6s ease-in-out infinite;z-index:1;pointer-events:none;}
+    .hero-float-2{position:absolute;right:22%;bottom:18%;font-size:4rem;opacity:.06;animation:float-med 8s ease-in-out infinite 1s;z-index:1;pointer-events:none;}
+    .hero-float-3{position:absolute;left:3%;top:30%;font-size:3rem;opacity:.05;animation:drift 9s ease-in-out infinite 2s;z-index:1;pointer-events:none;}
+
+    /* Glowing orbs */
+    .hero-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:1;}
+    .hero-orb-1{
+      width:340px;height:340px;
+      top:-80px;right:60px;
+      background:radial-gradient(circle,rgba(123,47,190,.35),transparent 70%);
+      animation:drift 12s ease-in-out infinite;
+    }
+    .hero-orb-2{
+      width:220px;height:220px;
+      bottom:20px;left:30%;
+      background:radial-gradient(circle,rgba(199,125,255,.15),transparent 70%);
+      animation:drift 10s ease-in-out infinite 3s;
+    }
+
+    .hero-badge{
+      font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:.32em;
+      text-transform:uppercase;color:var(--acc);
+      display:inline-flex;align-items:center;gap:.7rem;margin-bottom:1.3rem;position:relative;z-index:3;
+    }
+    .hero-badge::before{content:'';width:28px;height:1px;background:var(--acc);}
+
+    .hero-title{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(3.5rem,7vw,6.5rem);line-height:.9;letter-spacing:.04em;
+      position:relative;z-index:3;margin-bottom:1.2rem;
+    }
+    .hero-title .line2{color:transparent;-webkit-text-stroke:1.5px var(--acc);}
+
+    .hero-sub{font-size:.95rem;color:var(--wdim);max-width:440px;line-height:1.75;margin-bottom:2.2rem;font-weight:300;position:relative;z-index:3;}
+
+    /* Botones hero — más disruptivos */
+    .hero-actions{display:flex;gap:1.2rem;position:relative;z-index:3;flex-wrap:wrap;align-items:center;}
+
+    .btn-p{
+      font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.22em;text-transform:uppercase;
+      padding:1rem 2.6rem;color:var(--wh);text-decoration:none;
+      position:relative;overflow:hidden;display:inline-block;
+      background:var(--p);
+      clip-path:polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%);
+      transition:background .25s,box-shadow .3s;
+      box-shadow:0 0 20px rgba(123,47,190,.5);
+    }
+    .btn-p::before{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.2) 50%,transparent 75%);
+      transform:translateX(-120%);transition:transform .5s ease;
+    }
+    .btn-p:hover{background:var(--pl);box-shadow:0 0 35px rgba(199,125,255,.65);}
+    .btn-p:hover::before{transform:translateX(120%);}
+
+    .btn-o{
+      font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.22em;text-transform:uppercase;
+      padding:1rem 2.2rem;display:inline-block;text-decoration:none;
+      position:relative;color:var(--wh);background:transparent;
+      border:1px solid rgba(199,125,255,.35);
+      clip-path:polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%);
+      transition:color .25s,border-color .25s,box-shadow .3s;
+    }
+    .btn-o::before{
+      content:'';position:absolute;inset:0;
+      background:var(--pd);
+      transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
+      z-index:-1;
+    }
+    .btn-o:hover{color:var(--acc);border-color:var(--acc);box-shadow:0 0 18px rgba(123,47,190,.35);}
+    .btn-o:hover::before{transform:scaleX(1);}
+
+    .hero-bg-text{
+      position:absolute;right:-1rem;bottom:-2rem;
+      font-size:18rem;opacity:.03;line-height:1;pointer-events:none;
+      font-family:'Bebas Neue',sans-serif;letter-spacing:-.05em;
+    }
+
+    /* Hero sidebar */
+    .hero-side{display:flex;flex-direction:column;border-left:1px solid var(--bdr);}
+    .hero-side-card{
+      flex:1;background:var(--b2);display:flex;flex-direction:column;
+      align-items:center;justify-content:center;padding:2rem;text-align:center;
+      text-decoration:none;color:var(--wh);border-bottom:1px solid var(--bdr);
+      cursor:pointer;position:relative;overflow:hidden;transition:background .25s;
+    }
+    .hero-side-card:last-child{border-bottom:none;}
+    .hero-side-card:hover{background:var(--b3);}
+    .hero-side-card::after{
+      content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+      background:linear-gradient(var(--p),var(--acc));
+      transform:scaleY(0);transform-origin:bottom;transition:transform .3s;
+    }
+    .hero-side-card:hover::after{transform:scaleY(1);}
+    .side-icon{font-size:2.8rem;margin-bottom:.8rem;}
+    .side-label{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.12em;margin-bottom:.3rem;}
+    .side-sub{font-size:.78rem;color:var(--wdim);font-weight:300;}
+    .side-arrow{font-size:.78rem;color:var(--acc);margin-top:.8rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:.15em;}
+
+    /* ── TICKER ───────────────────────────────────────── */
+    .ticker-wrap{background:var(--p);overflow:hidden;padding:.55rem 0;border-top:1px solid rgba(255,255,255,.1);}
+    .ticker{display:flex;gap:3rem;white-space:nowrap;animation:ticker 22s linear infinite;}
+    .ticker-item{
+      font-family:'Barlow Condensed',sans-serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+      display:flex;align-items:center;gap:.8rem;flex-shrink:0;
+    }
+    .ticker-item::before{content:'★';color:var(--acc);font-size:.6rem;}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ── SECTIONS ─────────────────────────────────────── */
+    .section{padding:4rem 3rem;}
+    .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
+    .sec-kicker{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:.4rem;}
+    .sec-title{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.06em;}
+    .sec-link{
+      font-family:'Barlow Condensed',sans-serif;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(199,125,255,.3);padding-bottom:.1rem;
+      transition:border-color .2s;white-space:nowrap;
+    }
+    .sec-link:hover{border-color:var(--acc);}
+
+    /* ── PRODUCT LAYOUTS ──────────────────────────────── */
+
+    /* Category label divider */
+    .cat-section-label{
+      display:flex;align-items:center;gap:1rem;
+      padding:.65rem 1.2rem;
+      background:linear-gradient(90deg,var(--pd),rgba(61,16,96,.4),transparent);
+      border-left:3px solid var(--acc);
+      margin-bottom:1px;
+    }
+    .cat-section-label span{
+      font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.2em;
+      color:var(--acc);text-transform:uppercase;
+    }
+
+    /* CALZADO row: 4 equal cols, stack col in position 2 */
+    .prod-row-featured{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr 1fr;
+      gap:1px;background:var(--bdr);
+      margin-bottom:0;
+    }
+    .prod-col-stack{display:flex;flex-direction:column;gap:1px;background:var(--bdr);}
+    .prod-col-stack .prod-card{flex:1;}
+
+    /* ROPA — 4 equal cols */
+    .prod-grid-even{
+      display:grid;grid-template-columns:repeat(4,1fr);
+      gap:1px;background:var(--bdr);
+    }
+
+    /* ACCESORIOS — 2 wide cols */
+    .prod-grid-acc{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:1px;background:var(--bdr);
+    }
+
+    /* SHARED CARD STYLES */
+    .prod-card{
+      background:var(--b1);cursor:pointer;text-decoration:none;color:var(--wh);
+      display:flex;flex-direction:column;transition:background .2s;position:relative;overflow:hidden;
+    }
+    .prod-card:hover{background:var(--b2);}
+
+    .prod-img{
+      aspect-ratio:1/1;
+      background:var(--b2);
+      display:flex;align-items:center;justify-content:center;
+      font-size:4rem;position:relative;overflow:hidden;
+      border-bottom:1px solid var(--bdr);
+    }
+    /* Tall cards use 4:5 portrait ratio — consistent, not stretchy */
+    .prod-img-tall{aspect-ratio:4/5;height:auto;}
+    .prod-img-acc{aspect-ratio:4/3;}
+
+    .prod-card-tall{display:flex;flex-direction:column;}
+
+    .prod-img img{
+      width:100%;height:100%;
+      object-fit:contain;object-position:center;
+      display:block;padding:.8rem;
+      transition:transform .45s ease;
+    }
+    .prod-card:hover .prod-img img{transform:scale(1.06);}
+    .prod-img::after{
+      content:'VER CATÁLOGO';position:absolute;inset:0;background:rgba(61,16,96,.78);
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.35em;
+      opacity:0;transition:opacity .25s;
+    }
+    .prod-card:hover .prod-img::after{opacity:1;}
+    .prod-badge{
+      position:absolute;top:.7rem;left:.7rem;z-index:2;
+      font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
+      padding:.25rem .65rem;background:var(--p);color:var(--wh);
+      clip-path:polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%);
+    }
+    .prod-badge.sale{background:#1a5c3a;}
+    .prod-badge.new-in{background:#1a3a7a;}
+    .prod-info{padding:1rem 1.1rem 1.2rem;}
+    .prod-cat{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--wdim);margin-bottom:.3rem;}
+    .prod-name{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.05em;line-height:1.25;}
+
+    /* ── BANNERS ──────────────────────────────────────── */
+    .banners{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr);margin:0 3rem;}
+    .banner{
+      padding:3.5rem;background:var(--b2);display:flex;flex-direction:column;justify-content:flex-end;
+      min-height:260px;position:relative;overflow:hidden;text-decoration:none;color:var(--wh);cursor:pointer;
+    }
+    .banner:hover .banner-overlay{opacity:.8;}
+    .banner-overlay{position:absolute;inset:0;transition:opacity .3s;opacity:.5;}
+    .banner-1 .banner-overlay{background:linear-gradient(135deg,var(--pd),var(--b1));}
+    .banner-2 .banner-overlay{background:linear-gradient(135deg,#0a0a1a,var(--pd));}
+    .banner-emoji{position:absolute;right:2rem;top:50%;transform:translateY(-50%);font-size:7rem;opacity:.12;pointer-events:none;}
+    .banner-kicker{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--acc);margin-bottom:.5rem;position:relative;z-index:2;}
+    .banner-title{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:.06em;position:relative;z-index:2;margin-bottom:.8rem;}
+    .banner-cta{font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);position:relative;z-index:2;display:flex;align-items:center;gap:.5rem;}
+
+    /* ── BRANDS ───────────────────────────────────────── */
+    .brands-section{padding:3rem;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);background:var(--b1);}
+    .brands-label{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--wdim);text-align:center;margin-bottom:2rem;}
+    .brands-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;}
+    .brand-pill{
+      font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.18em;
+      color:rgba(255,255,255,.2);padding:1rem 2.5rem;border:1px solid var(--bdr);
+      transition:color .25s,border-color .25s,background .25s;cursor:default;
+    }
+    .brand-pill:hover{color:var(--acc);border-color:rgba(123,47,190,.4);background:var(--b2);}
+
+    /* ── CATALOG CTA ──────────────────────────────────── */
+    .catalog-cta{
+      margin:0 3rem;background:linear-gradient(135deg,var(--pd) 0%,#0d0d0d 100%);
+      border:1px solid rgba(123,47,190,.35);padding:4rem;
+      display:flex;align-items:center;justify-content:space-between;
+      position:relative;overflow:hidden;gap:2rem;flex-wrap:wrap;
+    }
+    .catalog-cta::before{
+      content:'CATÁLOGO';position:absolute;right:-1rem;top:50%;transform:translateY(-50%);
+      font-family:'Bebas Neue',sans-serif;font-size:10rem;letter-spacing:.05em;
+      color:transparent;-webkit-text-stroke:1px rgba(123,47,190,.08);
+      pointer-events:none;white-space:nowrap;
+    }
+    .catalog-cta-text{position:relative;z-index:2;}
+    .catalog-cta-kicker{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin-bottom:.6rem;}
+    .catalog-cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:.05em;margin-bottom:.8rem;}
+    .catalog-cta-sub{font-size:.9rem;color:var(--wdim);font-weight:300;max-width:460px;line-height:1.7;}
+    .catalog-cta-actions{display:flex;gap:1rem;flex-wrap:wrap;position:relative;z-index:2;}
+
+    /* ── WHY ──────────────────────────────────────────── */
+    .why{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--bdr);}
+    .why-item{padding:2.5rem 2rem;text-align:center;border-right:1px solid var(--bdr);transition:background .25s;}
+    .why-item:last-child{border-right:none;}
+    .why-item:hover{background:var(--b2);}
+    .why-icon{font-size:1.8rem;margin-bottom:.8rem;}
+    .why-ttl{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;}
+    .why-desc{font-size:.82rem;color:var(--wdim);line-height:1.6;font-weight:300;}
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer{background:var(--b1);border-top:1px solid var(--bdr);padding:3.5rem 3rem 2rem;}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+    .f-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.1em;margin-bottom:1rem;}
+    .f-logo em{color:var(--acc);font-style:normal;}
+    .f-tagline{font-size:.85rem;color:var(--wdim);line-height:1.7;font-weight:300;max-width:260px;}
+    .f-socials{display:flex;gap:.6rem;margin-top:1.5rem;}
+    .f-social{width:36px;height:36px;background:var(--b2);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:none;transition:background .2s,border-color .2s;}
+    .f-social:hover{background:var(--p);border-color:var(--p);}
+    .f-col-title{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--acc);margin-bottom:1.2rem;}
+    .f-links{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+    .f-links a{font-size:.85rem;color:var(--wdim);text-decoration:none;font-weight:300;transition:color .2s;}
+    .f-links a:hover{color:var(--acc);}
+    .footer-bottom{display:flex;align-items:center;justify-content:center;padding-top:2rem;border-top:1px solid var(--bdr);}
+    .f-copy{font-size:.75rem;color:rgba(136,136,136,.45);letter-spacing:.04em;}
+
+    /* ── WHATSAPP BAR ─────────────────────────────────── */
+    .wa-bar{
+      display:grid;grid-template-columns:1fr 1fr;gap:1px;
+      background:var(--bdr);margin:0 3rem;
+    }
+    .wa-card{
+      background:var(--b2);padding:2rem 2.5rem;
+      display:flex;align-items:center;gap:1.4rem;
+      text-decoration:none;color:var(--wh);
+      border:1px solid rgba(37,211,102,.15);
+      position:relative;overflow:hidden;
+      transition:background .25s,border-color .3s;
+    }
+    .wa-card:hover{background:var(--b3);border-color:rgba(37,211,102,.4);}
+    .wa-card::before{
+      content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+      background:#25D366;
+      transform:scaleY(0);transform-origin:bottom;transition:transform .3s;
+    }
+    .wa-card:hover::before{transform:scaleY(1);}
+    .wa-icon{
+      width:52px;height:52px;border-radius:50%;
+      background:rgba(37,211,102,.15);border:1px solid rgba(37,211,102,.3);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+      transition:background .25s;
+    }
+    .wa-card:hover .wa-icon{background:rgba(37,211,102,.25);}
+    .wa-icon svg{width:26px;height:26px;}
+    .wa-info{}
+    .wa-label{
+      font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.22em;
+      text-transform:uppercase;color:#25D366;margin-bottom:.3rem;
+    }
+    .wa-name{
+      font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.1em;margin-bottom:.2rem;
+    }
+    .wa-num{font-size:.85rem;color:var(--wdim);font-weight:300;font-family:'Barlow',sans-serif;}
+
+    /* Social icon SVGs */
+    .f-social svg{width:18px;height:18px;}
+    .f-social.ig:hover{background:#E1306C;border-color:#E1306C;}
+    .f-social.fb:hover{background:#1877F2;border-color:#1877F2;}
+    .f-social.tt:hover{background:#010101;border-color:#69C9D0;}
+    .f-social.wa:hover{background:#25D366;border-color:#25D366;}
+
+    /* Contact links — WhatsApp highlight */
+    .contact-wa{
+      display:flex;align-items:center;gap:.6rem;
+      color:#25D366 !important;font-weight:500 !important;
+    }
+    .contact-wa svg{width:15px;height:15px;flex-shrink:0;}
+    ::-webkit-scrollbar-track{background:var(--blk);}
+    ::-webkit-scrollbar-thumb{background:var(--pd);}
+
+    /* Entry animations */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .hero-badge{animation:fadeUp .7s ease .1s both;}
+    .hero-title{animation:fadeUp .7s ease .22s both;}
+    .hero-sub{animation:fadeUp .7s ease .35s both;}
+    .hero-actions{animation:fadeUp .7s ease .48s both;}
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media(max-width:960px){
+      .nav-top{padding:.8rem 1.5rem;}
+      .nav-search{display:none;}
+      .hero{grid-template-columns:1fr;}
+      .hero-side{flex-direction:row;border-left:none;border-top:1px solid var(--bdr);}
+      .hero-side-card{border-right:1px solid var(--bdr);border-bottom:none;}
+      .hero-main{padding:3rem 1.5rem 2.5rem;}
+      .section{padding:3rem 1.5rem;}
+      .banners{grid-template-columns:1fr;margin:0 1.5rem;}
+      .brands-section{padding:2rem 1.5rem;}
+      .catalog-cta{margin:0 1.5rem;padding:2.5rem 1.5rem;}
+      .wa-bar{grid-template-columns:1fr;margin:0 1.5rem;}
+      .why{grid-template-columns:1fr 1fr;}
+      .why-item:nth-child(2){border-right:none;}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+      /* Products responsive */
+      .prod-row-featured{grid-template-columns:1fr 1fr;}
+      .prod-col-stack{flex-direction:row;}
+      .prod-card-tall{display:flex;flex-direction:column;}
+      .prod-img-tall{min-height:260px!important;}
+      .prod-grid-even{grid-template-columns:1fr 1fr;}
+      .prod-grid-acc{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:540px){
+      .hero-side{flex-direction:column;}
+      .footer-grid{grid-template-columns:1fr;}
+      .why{grid-template-columns:1fr;}
+      .why-item{border-right:none;border-bottom:1px solid var(--bdr);}
+      .prod-row-featured{grid-template-columns:1fr;}
+      .prod-col-stack{flex-direction:column;}
+      .prod-img-tall{min-height:220px!important;}
+      .prod-grid-even{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:540px){
+      .hero-side{flex-direction:column;}
+      .footer-grid{grid-template-columns:1fr;}
+      .why{grid-template-columns:1fr;}
+      .why-item{border-right:none;border-bottom:1px solid var(--bdr);}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-top">
+    <a href="#" class="logo" data-text="TENDENCIA URBANA">TENDENCIA <em>URBANA</em></a>
+    <div class="nav-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Buscar ropa, calzado, accesorios…"/>
+    </div>
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="nav-cta-btn">Catálogo ↗</a>
+  </div>
+  <div class="nav-cats">
+    <a href="#" class="nav-cat active">Todos</a>
+    <a href="#" class="nav-cat">Ropa</a>
+    <a href="#" class="nav-cat">Calzado</a>
+    <a href="#" class="nav-cat">Accesorios</a>
+    <a href="#" class="nav-cat">Ofertas</a>
+    <a href="#" class="nav-cat">Marcas</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-main">
+    <div class="hero-grid"></div>
+
+    <!-- Glowing orbs -->
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <!-- Floating emojis -->
+    <div class="hero-float-1">👟</div>
+    <div class="hero-float-2">🧥</div>
+    <div class="hero-float-3">🎒</div>
+
+    <!-- Urban SVG background illustration -->
+    <div class="hero-urban-bg">
+      <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <!-- Urban grid / city lines -->
+        <line x1="0" y1="270" x2="900" y2="270" stroke="#C77DFF" stroke-width="0.5" opacity="0.4"/>
+        <line x1="450" y1="0" x2="450" y2="540" stroke="#C77DFF" stroke-width="0.5" opacity="0.4"/>
+
+        <!-- Diamond / rotated squares — street art geo -->
+        <rect x="380" y="200" width="140" height="140" rx="4" fill="none" stroke="#7B2FBE" stroke-width="1.2" transform="rotate(45 450 270)" opacity="0.5"/>
+        <rect x="340" y="160" width="220" height="220" rx="4" fill="none" stroke="#C77DFF" stroke-width="0.6" transform="rotate(45 450 270)" opacity="0.2"/>
+        <rect x="290" y="110" width="320" height="320" rx="4" fill="none" stroke="#9D4EDD" stroke-width="0.4" transform="rotate(45 450 270)" opacity="0.15"/>
+
+        <!-- Sneaker sole tread pattern — repeating chevrons -->
+        <g opacity="0.12" stroke="#C77DFF" stroke-width="1" fill="none">
+          <polyline points="60,60 80,40 100,60"/>
+          <polyline points="60,75 80,55 100,75"/>
+          <polyline points="60,90 80,70 100,90"/>
+          <polyline points="700,420 720,400 740,420"/>
+          <polyline points="700,435 720,415 740,435"/>
+          <polyline points="700,450 720,430 740,450"/>
+          <polyline points="820,100 840,80 860,100"/>
+          <polyline points="820,115 840,95 860,115"/>
+          <polyline points="150,430 170,410 190,430"/>
+          <polyline points="150,445 170,425 190,445"/>
+        </g>
+
+        <!-- Lightning / energy bolts — street energy -->
+        <g opacity="0.2" fill="#C77DFF">
+          <polygon points="760,80 752,110 762,108 754,138 774,100 763,103"/>
+          <polygon points="130,340 124,362 131,361 125,380 140,355 132,357"/>
+          <polygon points="560,30 554,52 561,51 555,70 570,45 562,47"/>
+        </g>
+
+        <!-- Cross / plus marks — urban tag style -->
+        <g opacity="0.15" stroke="#9D4EDD" stroke-width="1.5" fill="none">
+          <line x1="200" y1="80" x2="200" y2="100"/><line x1="190" y1="90" x2="210" y2="90"/>
+          <line x1="750" y1="300" x2="750" y2="320"/><line x1="740" y1="310" x2="760" y2="310"/>
+          <line x1="350" y1="480" x2="350" y2="500"/><line x1="340" y1="490" x2="360" y2="490"/>
+          <line x1="680" y1="50" x2="680" y2="70"/><line x1="670" y1="60" x2="690" y2="60"/>
+        </g>
+
+        <!-- Circles — streetwear logo vibes -->
+        <circle cx="100" cy="200" r="50" fill="none" stroke="#7B2FBE" stroke-width="0.8" opacity="0.25"/>
+        <circle cx="100" cy="200" r="38" fill="none" stroke="#C77DFF" stroke-width="0.4" opacity="0.15"/>
+        <circle cx="820" cy="400" r="60" fill="none" stroke="#7B2FBE" stroke-width="0.8" opacity="0.2"/>
+        <circle cx="820" cy="400" r="46" fill="none" stroke="#C77DFF" stroke-width="0.4" opacity="0.1"/>
+
+        <!-- Diagonal slash marks — graffiti energy -->
+        <g opacity="0.1" stroke="#C77DFF" stroke-width="2" stroke-linecap="round">
+          <line x1="640" y1="200" x2="680" y2="260"/>
+          <line x1="655" y1="200" x2="695" y2="260"/>
+          <line x1="30" y1="380" x2="60" y2="430"/>
+          <line x1="43" y1="380" x2="73" y2="430"/>
+        </g>
+
+        <!-- Dotted texture clusters -->
+        <g fill="#9D4EDD" opacity="0.2">
+          <circle cx="280" cy="40" r="1.5"/>
+          <circle cx="292" cy="40" r="1.5"/>
+          <circle cx="304" cy="40" r="1.5"/>
+          <circle cx="280" cy="52" r="1.5"/>
+          <circle cx="292" cy="52" r="1.5"/>
+          <circle cx="304" cy="52" r="1.5"/>
+          <circle cx="600" cy="460" r="1.5"/>
+          <circle cx="612" cy="460" r="1.5"/>
+          <circle cx="624" cy="460" r="1.5"/>
+          <circle cx="600" cy="472" r="1.5"/>
+          <circle cx="612" cy="472" r="1.5"/>
+          <circle cx="624" cy="472" r="1.5"/>
+        </g>
+
+        <!-- Large ghost "TU" text — brand echo -->
+        <text x="460" y="360" font-family="Arial Black,sans-serif" font-size="220" font-weight="900"
+          fill="none" stroke="#7B2FBE" stroke-width="1" opacity="0.06" letter-spacing="-10">TU</text>
+      </svg>
+    </div>
+    <p class="hero-badge">Tu estilo · Tu identidad · Tu tendencia</p>
+    <h1 class="hero-title">
+      VISTE<br>
+      <span class="line2">LA CALLE</span><br>
+      CON ESTILO
+    </h1>
+    <p class="hero-sub">Ropa, calzado y accesorios urbanos cuidadosamente seleccionados para quienes no siguen tendencias — las crean.</p>
+    <div class="hero-actions">
+      <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="btn-p">Catálogo</a>
+      <a href="#productos" class="btn-o">Explorar</a>
+    </div>
+    <div class="hero-bg-text">👟</div>
+  </div>
+  <div class="hero-side">
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="hero-side-card">
+      <div class="side-icon">🧥</div>
+      <div class="side-label">Ropa</div>
+      <div class="side-sub">Hoodies, camisetas, pantalones y más</div>
+      <div class="side-arrow">EXPLORAR →</div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="hero-side-card">
+      <div class="side-icon">👟</div>
+      <div class="side-label">Calzado</div>
+      <div class="side-sub">Sneakers, botas y más estilos</div>
+      <div class="side-arrow">EXPLORAR →</div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="hero-side-card">
+      <div class="side-icon">🎒</div>
+      <div class="side-label">Accesorios</div>
+      <div class="side-sub">Gorras, bolsos, cadenas y extras</div>
+      <div class="side-arrow">EXPLORAR →</div>
+    </a>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Ropa Urbana Auténtica</span>
+    <span class="ticker-item">Calzado Premium</span>
+    <span class="ticker-item">Accesorios Exclusivos</span>
+    <span class="ticker-item">Envío a Todo el País</span>
+    <span class="ticker-item">Marcas de Tendencia</span>
+    <span class="ticker-item">Streetwear Original</span>
+    <span class="ticker-item">Ropa Urbana Auténtica</span>
+    <span class="ticker-item">Calzado Premium</span>
+    <span class="ticker-item">Accesorios Exclusivos</span>
+    <span class="ticker-item">Envío a Todo el País</span>
+    <span class="ticker-item">Marcas de Tendencia</span>
+    <span class="ticker-item">Streetwear Original</span>
+  </div>
+</div>
+
+<!-- PRODUCTOS DESTACADOS -->
+<div class="section" id="productos">
+  <div class="sec-head">
+    <div>
+      <div class="sec-kicker">Lo más buscado</div>
+      <div class="sec-title">PIEZAS DESTACADAS</div>
+    </div>
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="sec-link">Ver todo el catálogo →</a>
+  </div>
+
+  <!-- ── CALZADO ── -->
+  <div class="cat-section-label">
+    <span>Calzado</span>
+  </div>
+  <!-- Fila calzado: card grande (P-6000 beige) + 3 cards normales -->
+  <div class="prod-row-featured">
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="prod-card prod-card-tall">
+      <div class="prod-img prod-img-tall">
+        <span class="prod-badge">⚡ Hot</span>
+        <img src="prod1.jpg" alt="Nike P-6000 Beige"/>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Calzado · Nike</div>
+        <div class="prod-name">Nike P-6000 — Beige / Blanco</div>
+      </div>
+    </a>
+    <div class="prod-col-stack">
+      <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="prod-card">
+        <div class="prod-img">
+          <span class="prod-badge new-in">✦ Nuevo</span>
+          <img src="prod3.jpg" alt="Nike P-6000 Azul"/>
+        </div>
+        <div class="prod-info">
+          <div class="prod-cat">Calzado · Nike</div>
+          <div class="prod-name">Nike P-6000 — Azul / Plata</div>
+        </div>
+      </a>
+      <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="prod-card">
+        <div class="prod-img">
+          <span class="prod-badge">3 Colores</span>
+          <img src="prod2.jpg" alt="Nike P-6000 Colores"/>
+        </div>
+        <div class="prod-info">
+          <div class="prod-cat">Calzado · Nike</div>
+          <div class="prod-name">Nike P-6000 — Colección</div>
+        </div>
+      </a>
+    </div>
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="prod-card prod-card-tall">
+      <div class="prod-img prod-img-tall">
+        <span class="prod-badge">🔥 Exclusivo</span>
+        <img src="calzado2.jpg" alt="Nike LeBron 16 Safari"/>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Calzado · Nike</div>
+        <div class="prod-name">Nike LeBron 16 Low — Safari</div>
+      </div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="prod-card prod-card-tall">
+      <div class="prod-img prod-img-tall">
+        <span class="prod-badge new-in">✦ Nuevo</span>
+        <img src="calzado3.jpg" alt="Nike Zoom Freak Amarillo"/>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Calzado · Nike</div>
+        <div class="prod-name">Nike Zoom Freak — Yellow Gold</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- ── ROPA ── -->
+  <div class="cat-section-label" style="margin-top:3px;">
+    <span>Ropa</span>
+  </div>
+  <div class="prod-grid-even">
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="prod-card">
+      <div class="prod-img">
+        <span class="prod-badge">⚡ Hot</span>
+        <img src="ropa1.jpg" alt="Polo Ralph Lauren Hoodie Verde"/>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Ropa · Polo Ralph Lauren</div>
+        <div class="prod-name">Hoodie Zip — Verde / Negro</div>
+      </div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="prod-card">
+      <div class="prod-img">
+        <span class="prod-badge new-in">✦ Nuevo</span>
+        <img src="ropa2.jpg" alt="Tommy Hilfiger Sweater"/>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Ropa · Tommy Hilfiger</div>
+        <div class="prod-name">Sweater Cuello Redondo — Negro</div>
+      </div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="prod-card">
+      <div class="prod-img">
+        <img src="ropa3.jpg" alt="Christian Dior Camiseta"/>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Ropa · Christian Dior</div>
+        <div class="prod-name">Camiseta Logo Band — Blanco</div>
+      </div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="prod-card">
+      <div class="prod-img">
+        <span class="prod-badge">⚡ Hot</span>
+        <img src="ropa4.jpg" alt="Nike Air Run Pants"/>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Ropa · Nike</div>
+        <div class="prod-name">Pantalón Nike Air Run — Negro</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- ── ACCESORIOS ── -->
+  <div class="cat-section-label" style="margin-top:3px;">
+    <span>Accesorios</span>
+  </div>
+  <div class="prod-grid-acc">
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="prod-card">
+      <div class="prod-img prod-img-acc">
+        <span class="prod-badge">🔥 Exclusivo</span>
+        <img src="acc1.jpg" alt="Mochila Sprayground Real Madrid"/>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Accesorios · Sprayground</div>
+        <div class="prod-name">Mochila Shark — Hala Madrid</div>
+      </div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="prod-card">
+      <div class="prod-img prod-img-acc">
+        <span class="prod-badge new-in">✦ Nuevo</span>
+        <img src="acc2.jpg" alt="Gorras Tommy Hilfiger"/>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Accesorios · Tommy Hilfiger</div>
+        <div class="prod-name">Gorra Dad Hat — Beige</div>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+<!-- BANNERS -->
+<div class="banners">
+  <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="banner banner-1">
+    <div class="banner-overlay"></div>
+    <div class="banner-emoji">👟</div>
+    <div class="banner-kicker">Temporada Nueva</div>
+    <div class="banner-title">CALZADO EXCLUSIVO</div>
+    <div class="banner-cta">Ver colección <span>→</span></div>
+  </a>
+  <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="banner banner-2">
+    <div class="banner-overlay"></div>
+    <div class="banner-emoji">🎒</div>
+    <div class="banner-kicker">Completa tu look</div>
+    <div class="banner-title">ACCESORIOS URBANOS</div>
+    <div class="banner-cta">Ver accesorios <span>→</span></div>
+  </a>
+</div>
+
+<!-- BRANDS -->
+<div class="brands-section">
+  <div class="brands-label">Marcas en nuestra tienda</div>
+  <div class="brands-row">
+    <div class="brand-pill">Nike</div>
+    <div class="brand-pill">Adidas</div>
+    <div class="brand-pill">Jordan</div>
+    <div class="brand-pill">Puma</div>
+    <div class="brand-pill">Lacoste</div>
+    <div class="brand-pill">Calvin Klein</div>
+    <div class="brand-pill">Tommy</div>
+  </div>
+</div>
+
+<!-- CATALOG CTA -->
+<div style="padding:4rem 3rem;">
+  <div class="catalog-cta">
+    <div class="catalog-cta-text">
+      <div class="catalog-cta-kicker">Acceso completo</div>
+      <div class="catalog-cta-title">TODO NUESTRO<br>INVENTARIO DISPONIBLE</div>
+      <p class="catalog-cta-sub">Encuentra todos nuestros productos y disponibilidad en nuestro catálogo digital. Actualizado constantemente con los últimos ingresos.</p>
+    </div>
+    <div class="catalog-cta-actions">
+      <a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank" class="btn-p" style="font-size:.95rem;padding:1rem 1.8rem;">Catálogo ↗</a>
+      <a href="https://wa.me/584123431724" target="_blank" class="btn-o" style="font-size:.95rem;padding:1rem 1.6rem;">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP BAR -->
+<div class="wa-bar">
+  <a href="https://wa.me/584123431724" target="_blank" class="wa-card">
+    <div class="wa-icon">
+      <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </div>
+    <div class="wa-info">
+      <div class="wa-label">WhatsApp · Ropa</div>
+      <div class="wa-name">Consultar Prendas</div>
+      <div class="wa-num">+58 412-343 1724</div>
+    </div>
+  </a>
+  <a href="https://wa.me/584144123904" target="_blank" class="wa-card">
+    <div class="wa-icon">
+      <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </div>
+    <div class="wa-info">
+      <div class="wa-label">WhatsApp · Calzado</div>
+      <div class="wa-name">Consultar Zapatos</div>
+      <div class="wa-num">+58 414-412 3904</div>
+    </div>
+  </a>
+</div>
+
+<!-- WHY -->
+<div class="why">
+  <div class="why-item"><div class="why-icon">🔥</div><div class="why-ttl">Tendencia Real</div><div class="why-desc">Piezas seleccionadas que están en la calle ahora mismo.</div></div>
+  <div class="why-item"><div class="why-icon">✅</div><div class="why-ttl">Calidad Garantizada</div><div class="why-desc">Control de calidad en cada prenda antes de llegar a tus manos.</div></div>
+  <div class="why-item"><div class="why-icon">🚀</div><div class="why-ttl">Envío Rápido</div><div class="why-desc">Despachos ágiles a todo el país con seguimiento.</div></div>
+  <div class="why-item"><div class="why-icon">💬</div><div class="why-ttl">Asesoría Directa</div><div class="why-desc">Te ayudamos a encontrar la pieza perfecta para tu estilo.</div></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">TENDENCIA <em>URBANA</em></div>
+      <p class="f-tagline">Moda urbana que define tu identidad. Ropa, calzado y accesorios para quienes marcan tendencia.</p>
+      <div class="f-socials">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/tendencia8378" target="_blank" class="f-social ig" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/share/15mhyZXEUd/" target="_blank" class="f-social fb" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@tendenciaurbana777" target="_blank" class="f-social tt" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.76a4.85 4.85 0 01-1.02-.07z"/></svg>
+        </a>
+        <!-- WhatsApp -->
+        <a href="https://wa.me/584123431724" target="_blank" class="f-social wa" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="f-col-title">Colecciones</div>
+      <ul class="f-links">
+        <li><a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank">Ropa</a></li>
+        <li><a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank">Calzado</a></li>
+        <li><a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank">Accesorios</a></li>
+        <li><a href="https://drive.google.com/drive/folders/1pggAO_mxiR-MuKedWxy0UNpQq-C2iBLR" target="_blank">Ofertas</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="f-col-title">Contacto</div>
+      <ul class="f-links">
+        <li>
+          <a href="https://wa.me/584123431724" target="_blank" class="contact-wa">
+            <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WA Ropa · 412-343 1724
+          </a>
+        </li>
+        <li>
+          <a href="https://wa.me/584144123904" target="_blank" class="contact-wa">
+            <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WA Calzado · 414-412 3904
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/tendencia8378" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px;margin-right:.35rem;vertical-align:middle;opacity:.6;"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            Instagram
+          </a>
+        </li>
+        <li>
+          <a href="https://www.facebook.com/share/15mhyZXEUd/" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px;margin-right:.35rem;vertical-align:middle;opacity:.6;"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+        </li>
+        <li>
+          <a href="https://www.tiktok.com/@tendenciaurbana777" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px;margin-right:.35rem;vertical-align:middle;opacity:.6;"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.76a4.85 4.85 0 01-1.02-.07z"/></svg>
+            TikTok
+          </a>
+        </li>
+        <li>
+          <a href="https://maps.app.goo.gl/GrSBtD8wo9VStbS57" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px;margin-right:.35rem;vertical-align:middle;opacity:.6;"><path d="M12 0C7.802 0 4 3.403 4 7.602 4 11.8 7.469 16.812 12 24c4.531-7.188 8-12.2 8-16.398C20 3.403 16.199 0 12 0zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+            Los Guayos, Valencia · Carabobo
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="f-copy">© 2025 Tendencia Urbana · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+</body>
+</html>
